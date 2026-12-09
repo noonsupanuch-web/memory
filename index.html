@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กระซิบความในใจ | พื้นที่ฝากความรู้สึกถึงกันและกัน</title>
+    <!-- PWA & Home Screen App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="กระซิบความในใจ">
+    <meta name="application-name" content="กระซิบความในใจ">
+    <meta name="theme-color" content="#F43F5E">
+    <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f43f5e'/%3E%3Cpath d='M32 46s-14-9.2-14-19a8 8 0 0 1 14-5.2A8 8 0 0 1 46 27c0 9.8-14 19-14 19z' fill='white'/%3E%3C/svg%3E">
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f43f5e'/%3E%3Cpath d='M32 46s-14-9.2-14-19a8 8 0 0 1 14-5.2A8 8 0 0 1 46 27c0 9.8-14 19-14 19z' fill='white'/%3E%3C/svg%3E">
+    <link id="appManifest" rel="manifest" href="">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        roseSoft: '#FFF1F2',
+                        ink: '#1E293B',
+                    },
+                    animation: {
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.25s ease-out forwards',
+                    },
+                    keyframes: {
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.97) translateY(6px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Soft Pastel Glass Aesthetics */
+        body {
+            background-color: #FAF8F5;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(254, 205, 211, 0.35) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(224, 231, 255, 0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(254, 243, 199, 0.35) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #1E293B;
+            transition: background-color 0.4s ease, background-image 0.4s ease;
+        }
+
+        /* Blurred secret text preview effect */
+        .secret-blur {
+            filter: blur(6px);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Envelope top flap subtle pattern */
+        .envelope-border {
+            position: relative;
+        }
+        .envelope-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            background: linear-gradient(90deg, #F43F5E, #EC4899, #8B5CF6);
+            opacity: 0.75;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-rose-100/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div id="headerLogoContainer" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-md shadow-rose-200 overflow-hidden shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        <path d="M12 7.5c-1.2-1.4-3.3-1.4-4.5 0-1.2 1.3-1.2 3.5 0 4.8L12 16.5l4.5-4.2c1.2-1.3 1.2-3.5 0-4.8-1.2-1.4-3.3-1.4-4.5 0z" fill="currentColor" stroke="none"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 id="siteTitleDisplay" class="text-lg sm:text-xl font-bold bg-gradient-to-r from-slate-800 to-rose-700 bg-clip-text text-transparent leading-tight">
+                        กระซิบความในใจ
+                    </h1>
+                    <p id="siteSubtitleDisplay" class="text-xs text-slate-500 hidden sm:block">พื้นที่ฝากความรู้สึกถึงใครบางคน • ปลอดภัยด้วยรหัสผ่าน</p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Admin Status / Login Button -->
+                <div id="adminControls">
+                    <button onclick="openAdminModal()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/80 transition flex items-center gap-1.5 active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span>ใจถึงกัน</span>
+                    </button>
+                </div>
+
+                <!-- Write New Message CTA -->
+                <button onclick="openWriteModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-md shadow-rose-200 transition flex items-center gap-1.5 active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>เขียนความในใจ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Active Banner (Hidden until krunoon logs in) -->
+    <div id="adminBanner" class="hidden bg-gradient-to-r from-indigo-900 via-slate-900 to-purple-900 text-white border-b border-indigo-700/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                    👑
+                </span>
+                <span>
+                    เข้าสู่ระบบในฐานะ <strong>ใจถึงกัน (krunoon)</strong> — อ่าน แก้ไข ลบข้อความ และตั้งค่าเว็บได้ทันที
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button onclick="openAdminSettingsModal('pagetext')" class="px-3 py-1.5 rounded-lg bg-emerald-500/85 hover:bg-emerald-500 text-white font-medium transition text-xs flex items-center gap-1">
+                    <span>📝 ข้อความหน้าเพจ</span>
+                </button>
+                <button onclick="openAdminSettingsModal('topics')" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-medium transition text-xs flex items-center gap-1">
+                    <span>🏷️ หัวข้อ</span>
+                </button>
+                <button onclick="openAdminSettingsModal('themes')" class="px-3 py-1.5 rounded-lg bg-pink-500/80 hover:bg-pink-500 text-white font-medium transition text-xs flex items-center gap-1">
+                    <span>🎨 ธีมสีน่ารัก</span>
+                </button>
+                <button onclick="openAdminSettingsModal('icon')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold transition text-xs flex items-center gap-1 shadow-sm">
+                    <span>📱 ไอคอนแอป</span>
+                </button>
+                <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 font-medium transition text-xs">
+                    ออกจากระบบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT AREA                                                     -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Hero Banner -->
+        <section class="text-center max-w-2xl mx-auto mb-7">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-rose-100 text-rose-600 text-xs font-semibold shadow-sm mb-3 animate-float">
+                <span>💌</span>
+                <span id="heroBadgeDisplay">ความรู้สึกที่ส่งถึงกัน... มีเพียงคนรู้รหัสเท่านั้นที่เปิดอ่านได้</span>
+            </div>
+            <h2 id="heroTitleDisplay" class="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight mb-2">
+                ฝากข้อความความในใจถึงใครบางคน
+            </h2>
+            <p id="heroDescDisplay" class="text-xs sm:text-sm text-slate-500 leading-relaxed whitespace-pre-line">
+                เลือกหัวข้อสถานะ ตั้งรหัสผ่านลับเฉพาะคุณและเขา เพื่อให้มีเพียงคนพิเศษที่เปิดอ่านซองจดหมายนี้ได้
+            </p>
+            <!-- Additional Admin Custom Page Notes Container -->
+            <div id="extraPageNotesContainer" class="mt-4 space-y-2.5 text-left"></div>
+        </section>
+
+        <!-- Search & Topic Filter Controls -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl p-4 sm:p-5 border border-white shadow-sm mb-6 space-y-3.5">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <!-- Search Box -->
+                <div class="relative flex-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" oninput="handleFilterChange()" placeholder="ค้นหาชื่อผู้รับ, นามแฝงผู้ส่ง, คำใบ้ หรือหัวข้อ..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition">
+                </div>
+
+                <!-- Message Counter & Online Sync Status -->
+                <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+                    <button type="button" onclick="refreshFromBackend(true)" id="syncStatusBtn" title="คลิกเพื่ออัปเดตข้อมูลออนไลน์ล่าสุด"
+                        class="px-3 py-2 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-200/80 text-xs font-medium text-emerald-700 transition flex items-center gap-1.5">
+                        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="syncStatusText">ออนไลน์</span>
+                        <span class="text-[11px]">🔄</span>
+                    </button>
+                    <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-rose-50/80 border border-rose-100 text-xs font-medium text-rose-700">
+                        <span>ซองความในใจทั้งหมด</span>
+                        <span id="totalCount" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-bold">0</span>
+                        <span>ฉบับ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Topic / Relationship Status Filter Pills -->
+            <div id="statusFilterContainer" class="flex items-center gap-2 overflow-x-auto pb-1">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Messages Grid -->
+        <section id="messagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Cards rendered dynamically via JS -->
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-14 px-4 bg-white/75 rounded-3xl border border-slate-100 shadow-sm">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-rose-50 text-rose-400 flex items-center justify-center text-3xl">
+                📭
+            </div>
+            <h3 class="text-base font-bold text-slate-700 mb-1">ยังไม่มีข้อความในหมวดหมู่นี้</h3>
+            <p class="text-xs text-slate-500 mb-4">ลองเปลี่ยนคำค้นหา เลือกหัวข้ออื่น หรือเริ่มเขียนความในใจฉบับแรกได้เลย</p>
+            <button onclick="openWriteModal()" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                + เขียนความในใจเลย
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 px-4 text-center text-xs text-slate-400">
+        <p id="footerTextDisplay">กระซิบความในใจ • พื้นที่ปลอดภัยสำหรับทุกความรู้สึก</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: WRITE NEW CONFESSION MODAL                                   -->
+    <!-- ===================================================================== -->
+    <div id="writeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-rose-100 animate-fade-in my-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg">💌</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">เขียนความในใจถึงใครบางคน</h3>
+                        <p class="text-xs text-slate-500">ตั้งรหัสผ่านเข้าอ่าน เพื่อให้เฉพาะคนที่รู้รหัสเปิดอ่านได้</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('writeModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <form id="writeForm" onsubmit="submitConfession(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ถึงใคร (ชื่อผู้รับ) <span class="text-rose-500">*</span></label>
+                        <input type="text" id="inputRecipient" required maxlength="40" placeholder="เช่น พี่รหัสโต๊ะริมหน้าต่าง, ตัวเธอ"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">จากใคร (นามแฝง)</label>
+                        <input type="text" id="inputSender" maxlength="40" placeholder="เว้นว่างได้ (ผู้ไม่ประสงค์ออกนาม)"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <!-- Relationship Status / Topic -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">หัวข้อ / สถานะความสัมพันธ์ <span class="text-rose-500">*</span></label>
+                    <select id="inputStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition">
+                        <!-- Rendered dynamically via JS -->
+                    </select>
+                </div>
+
+                <!-- Message Body -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">ข้อความความในใจ <span class="text-rose-500">*</span></label>
+                        <span id="charCount" class="text-[11px] text-slate-400">0 / 1000</span>
+                    </div>
+                    <textarea id="inputMessage" required rows="4" maxlength="1000" oninput="updateCharCount()" placeholder="พิมพ์ความรู้สึกที่อยากบอกเขาตรงนี้..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition resize-none"></textarea>
+                </div>
+
+                <!-- Passcode & Hint Box -->
+                <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-3">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-rose-700">
+                        <span>🔐 ตั้งรหัสผ่านสำหรับเปิดอ่านข้อความนี้</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-700 mb-1">รหัสผ่านเข้าอ่าน <span class="text-rose-500">*</span></label>
+                            <input type="text" id="inputPasscode" required maxlength="20" placeholder="เช่น 1402, 1234, ชื่อเล่น"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-sm font-mono font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-700 mb-1">คำใบ้รหัสผ่าน (แสดงหน้าซอง)</label>
+                            <input type="text" id="inputHint" maxlength="60" placeholder="เช่น วันเกิดเรา, เลขห้องเรียน"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Color Mood -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-2">โทนสีซองจดหมายน่ารักๆ</label>
+                    <div class="flex flex-wrap items-center gap-2" id="themeSelector">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('writeModal')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" id="submitConfessionBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-md shadow-rose-200 transition active:scale-95">
+                        ส่งความในใจ 💌
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: UNLOCK PASSCODE MODAL                                        -->
+    <!-- ===================================================================== -->
+    <div id="unlockModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div id="unlockModalBox" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="text-center mb-4">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-900 text-rose-300 flex items-center justify-center shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">ปลดล็อกซองความในใจ</h3>
+                <p class="text-xs text-slate-500 mt-1">
+                    ข้อความถึง: <strong id="unlockRecipient" class="text-rose-600"></strong>
+                </p>
+            </div>
+
+            <div id="unlockHintBox" class="hidden mb-4 p-3 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-900 text-center">
+                💡 คำใบ้จากผู้เขียน: <strong id="unlockHintText"></strong>
+            </div>
+
+            <form onsubmit="verifyPasscode(event)" class="space-y-3.5">
+                <div class="relative">
+                    <input type="password" id="unlockPasscodeInput" required placeholder="กรอกรหัสผ่านเข้าอ่าน..."
+                        class="w-full pl-4 pr-11 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-base font-mono font-bold tracking-widest text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition">
+                    <button type="button" onclick="toggleUnlockPasswordVisibility()" title="แสดง/ซ่อนรหัสผ่าน" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600">
+                        👁️
+                    </button>
+                </div>
+
+                <p id="unlockErrorMsg" class="hidden text-xs text-rose-600 font-medium text-center">
+                    ❌ รหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้งนะ
+                </p>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="button" onclick="closeModal('unlockModal')" class="flex-1 py-2.5 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                        ปิด
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900 shadow-md transition">
+                        เปิดอ่าน 🔓
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: FULL READER MODAL                                            -->
+    <!-- ===================================================================== -->
+    <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+        <div id="readerCardContainer" class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-rose-100 animate-fade-in my-auto space-y-5">
+            <!-- Header Row -->
+            <div class="flex items-center justify-between gap-2">
+                <span id="readerStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
+                    💌 สถานะ
+                </span>
+                <span id="readerTime" class="text-xs text-slate-400">เมื่อสักครู่</span>
+            </div>
+
+            <!-- Recipient & Sender -->
+            <div class="border-b border-slate-100 pb-4">
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-800">
+                    ถึง: <span id="readerRecipient" class="text-rose-600"></span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    จาก: <strong id="readerSender" class="text-slate-700"></strong>
+                </p>
+            </div>
+
+            <!-- Admin Passcode Badge inside Reader -->
+            <div id="readerAdminPasscode" class="hidden px-3.5 py-2 rounded-xl bg-indigo-950 text-white text-xs flex items-center justify-between">
+                <span class="text-indigo-200">👑 รหัสผ่านของข้อความนี้ (เห็นเฉพาะแอดมิน):</span>
+                <span id="readerPasscodeVal" class="font-mono font-bold text-amber-300 tracking-wider"></span>
+            </div>
+
+            <!-- Full Letter Content -->
+            <div class="bg-slate-50/80 rounded-2xl p-5 border border-slate-100 max-h-80 overflow-y-auto">
+                <p id="readerMessageBody" class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="copyReaderMessage()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>คัดลอกข้อความ</span>
+                    </button>
+                    <button id="readerEditBtn" onclick="editFromReader()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition flex items-center gap-1">
+                        <span>✏️ แก้ไขข้อความ</span>
+                    </button>
+                    <button id="readerDeleteBtn" onclick="deleteFromReader()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition flex items-center gap-1">
+                        <span>🗑️ ลบข้อความ</span>
+                    </button>
+                </div>
+                <button onclick="closeModal('readerModal')" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900 transition">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: ADMIN LOGIN MODAL                                            -->
+    <!-- ===================================================================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div id="adminModalBox" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-indigo-100 animate-fade-in">
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
+                    👑
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">เข้าสู่ระบบใจถึงกัน</h3>
+                <p class="text-xs text-slate-500 mt-0.5">สำหรับผู้ดูแลระบบเพื่ออ่าน แก้ไข ลบ และตั้งค่าหน้าเพจ</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้ใช้ (Username)</label>
+                    <input type="text" id="adminUsername" required autocomplete="username" placeholder="เช่น krunoon"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+                    <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="••••••••••••" 
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                </div>
+
+                <p id="adminErrorMsg" class="hidden text-xs text-rose-600 font-medium text-center">
+                    ❌ ชื่อผู้ใช้หรือรหัสผ่านแอดมินไม่ถูกต้อง
+                </p>
+
+                <div class="pt-2 flex items-center gap-2">
+                    <button type="button" onclick="closeModal('adminModal')" class="flex-1 py-2.5 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 transition">
+                        เข้าสู่ระบบ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: ADMIN EDIT MESSAGE MODAL                                     -->
+    <!-- ===================================================================== -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-indigo-100 animate-fade-in my-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg">✏️</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">แก้ไขข้อความความในใจ</h3>
+                        <p class="text-xs text-slate-500">สิทธิ์ผู้ดูแลระบบ (ใจถึงกัน)</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('editModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <form onsubmit="saveEditedConfession(event)" class="space-y-4">
+                <input type="hidden" id="editMessageId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ถึงใคร (ชื่อผู้รับ) <span class="text-rose-500">*</span></label>
+                        <input type="text" id="editRecipient" required maxlength="40"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">จากใคร (นามแฝง)</label>
+                        <input type="text" id="editSender" maxlength="40"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">หัวข้อ / สถานะความสัมพันธ์</label>
+                    <select id="editStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white transition"></select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">ข้อความความในใจ <span class="text-rose-500">*</span></label>
+                    <textarea id="editMessageBody" required rows="4" maxlength="1000"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white transition resize-none"></textarea>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">รหัสผ่านเข้าอ่าน <span class="text-rose-500">*</span></label>
+                        <input type="text" id="editPasscode" required maxlength="20"
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-indigo-200 text-sm font-mono font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-700 mb-1">คำใบ้รหัสผ่าน</label>
+                        <input type="text" id="editHint" maxlength="60"
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-indigo-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-2">โทนสีซองจดหมาย</label>
+                    <div class="flex flex-wrap items-center gap-2" id="editThemeSelector"></div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('editModal')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" id="saveEditBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 transition active:scale-95">
+                        บันทึกการแก้ไข ✓
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 6: ADMIN DELETE CONFIRMATION MODAL                              -->
+    <!-- ===================================================================== -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-100 animate-fade-in text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
+                🗑️
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-slate-800">ยืนยันการลบข้อความ?</h3>
+                <p class="text-xs text-slate-500 mt-1">ข้อความนี้จะถูกลบออกจากระบบอย่างถาวรและไม่สามารถกู้คืนได้</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="closeModal('deleteConfirmModal')" class="flex-1 py-2.5 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                    ยกเลิก
+                </button>
+                <button type="button" onclick="confirmDeleteMessage()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-md shadow-rose-200 transition">
+                    ลบข้อความเลย
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 7: ADMIN SETTINGS CENTER (Topics, Cute Themes, Page Text, Icon) -->
+    <!-- ===================================================================== -->
+    <div id="adminSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-indigo-100 animate-fade-in my-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-lg shadow-md">⚙️</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">ศูนย์ตั้งค่าใจถึงกัน (krunoon)</h3>
+                        <p class="text-xs text-slate-500">จัดการข้อความหน้าเพจ หัวข้อ ธีมสีน่ารักๆ และอัปโหลดรูปไอคอน</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('adminSettingsModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex items-center gap-1.5 p-1.5 bg-slate-100 rounded-2xl mb-5 overflow-x-auto">
+                <button type="button" onclick="switchAdminTab('pagetext')" id="tabBtn-pagetext" class="admin-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900">
+                    📝 ข้อความหน้าเพจ
+                </button>
+                <button type="button" onclick="switchAdminTab('topics')" id="tabBtn-topics" class="admin-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap bg-white text-indigo-700 shadow-sm">
+                    🏷️ เพิ่ม/ลบหัวข้อ
+                </button>
+                <button type="button" onclick="switchAdminTab('themes')" id="tabBtn-themes" class="admin-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900">
+                    🎨 ธีมสีน่ารักๆ
+                </button>
+                <button type="button" onclick="switchAdminTab('icon')" id="tabBtn-icon" class="admin-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900">
+                    📱 ไอคอนหน้าจอ
+                </button>
+            </div>
+
+            <!-- TAB 0: MANAGE PAGE TEXT & EXTRA ANNOUNCEMENTS -->
+            <div id="adminTab-pagetext" class="hidden space-y-5 max-h-[68vh] overflow-y-auto pr-1">
+                <!-- Edit Main Page Texts -->
+                <form onsubmit="handleSaveSiteText(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold text-slate-800">✏️ แก้ไขข้อความหลักบนหน้าเพจ</p>
+                        <button type="button" onclick="resetSiteText()" class="text-[11px] font-medium text-slate-500 hover:text-rose-600 underline">
+                            คืนค่าข้อความเริ่มต้น
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">ชื่อเว็บ / แอป (ด้านบนซ้าย)</label>
+                            <input type="text" id="cfgSiteTitle" required maxlength="50"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">คำโปรยใต้ชื่อเว็บ</label>
+                            <input type="text" id="cfgSiteSubtitle" maxlength="90"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">ข้อความป้ายแคปชันด้านบน (Pill)</label>
+                        <input type="text" id="cfgHeroBadge" maxlength="100"
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">หัวข้อใหญ่หน้าแรก</label>
+                        <input type="text" id="cfgHeroTitle" required maxlength="100"
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">ข้อความคำอธิบายใต้หัวข้อใหญ่</label>
+                        <textarea id="cfgHeroDesc" rows="2" maxlength="300"
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">ข้อความท้ายหน้าเพจ (Footer)</label>
+                        <input type="text" id="cfgFooterText" maxlength="120"
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                    <div class="flex justify-end pt-1">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+                            💾 บันทึกข้อความหน้าเพจ
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Add Additional Custom Page Messages / Announcements -->
+                <form onsubmit="handleAddExtraPageNote(event)" class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-3">
+                    <p class="text-xs font-bold text-rose-800">➕ เพิ่มเติมข้อความ / ประกาศพิเศษบนหน้าเพจ</p>
+                    <input type="hidden" id="editingExtraNoteId" value="">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-medium text-slate-600 mb-1">ไอคอน</label>
+                            <input type="text" id="extraNoteIcon" value="📌" maxlength="4"
+                                class="w-full px-2 py-2 rounded-xl bg-white border border-rose-200 text-center text-base focus:outline-none focus:ring-2 focus:ring-rose-400">
+                        </div>
+                        <div class="sm:col-span-10">
+                            <label class="block text-[11px] font-medium text-slate-600 mb-1">หัวข้อข้อความเพิ่มเติม (เว้นว่างได้)</label>
+                            <input type="text" id="extraNoteTitle" maxlength="80" placeholder="เช่น กติกาการฝากความในใจ, ประกาศจากใจถึงกัน..."
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-600 mb-1">เนื้อหาข้อความที่ต้องการแสดงบนหน้าเพจ <span class="text-rose-500">*</span></label>
+                        <textarea id="extraNoteContent" required rows="2" maxlength="500" placeholder="พิมพ์ข้อความประกาศ คำอวยพร หรือรายละเอียดเพิ่มเติมที่อยากให้ทุกคนเห็นบนหน้าแรก..."
+                            class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 resize-none"></textarea>
+                    </div>
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" id="cancelEditExtraNoteBtn" onclick="cancelEditExtraNote()" class="hidden px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition">
+                            ยกเลิกแก้ไข
+                        </button>
+                        <button type="submit" id="saveExtraNoteBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white text-xs font-semibold shadow-sm transition">
+                            + เพิ่มข้อความลงหน้าเพจ
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Existing Extra Page Messages List -->
+                <div>
+                    <p class="text-xs font-semibold text-slate-600 mb-2">ข้อความเพิ่มเติมที่กำลังแสดงอยู่บนหน้าเพจ</p>
+                    <div id="adminExtraNotesList" class="space-y-2">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 1: MANAGE TOPICS -->
+            <div id="adminTab-topics" class="space-y-4">
+                <form onsubmit="handleAddTopic(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                    <p class="text-xs font-bold text-slate-700">➕ เพิ่มหัวข้อ / สถานะใหม่</p>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="flex items-center gap-1.5">
+                            <input type="text" id="newTopicIcon" value="💖" maxlength="4" class="w-12 px-2 py-2.5 rounded-xl bg-white border border-slate-200 text-center text-base focus:outline-none focus:ring-2 focus:ring-indigo-400" title="ไอคอนอีโมจิ">
+                            <div class="flex gap-1">
+                                <button type="button" onclick="document.getElementById('newTopicIcon').value='🎀'" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-rose-50 text-sm">🎀</button>
+                                <button type="button" onclick="document.getElementById('newTopicIcon').value='🧸'" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-amber-50 text-sm">🧸</button>
+                                <button type="button" onclick="document.getElementById('newTopicIcon').value='🌷'" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-pink-50 text-sm">🌷</button>
+                                <button type="button" onclick="document.getElementById('newTopicIcon').value='💌'" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-sm">💌</button>
+                            </div>
+                        </div>
+                        <input type="text" id="newTopicLabel" required maxlength="30" placeholder="ชื่อหัวข้อ เช่น แอบรักรุ่นพี่, กำลังใจ..."
+                            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shrink-0">
+                            เพิ่มหัวข้อ
+                        </button>
+                    </div>
+                </form>
+
+                <div>
+                    <p class="text-xs font-semibold text-slate-600 mb-2">รายการหัวข้อทั้งหมดในระบบ (กด 🗑️ เพื่อลบหัวข้อ)</p>
+                    <div id="adminTopicsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MANAGE CUTE THEMES -->
+            <div id="adminTab-themes" class="hidden space-y-5">
+                <!-- Global App Background Theme -->
+                <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold text-slate-700">🌈 ธีมบรรยากาศพื้นหลังของเว็บ</p>
+                        <span class="text-[11px] text-rose-600 font-medium">คลิกเพื่อเปลี่ยนทันที</span>
+                    </div>
+                    <div id="globalMoodSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Add New Cute Envelope/Card Color Theme -->
+                <form onsubmit="handleAddCuteTheme(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                    <p class="text-xs font-bold text-slate-700">🎨 เพิ่มธีมสีซองจดหมายน่ารักๆ ใหม่ (พร้อมสติกเกอร์)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-medium text-slate-600 mb-1">สติกเกอร์</label>
+                            <input type="text" id="newThemeSticker" value="🍓" maxlength="4"
+                                class="w-full px-2 py-2 rounded-xl bg-white border border-slate-200 text-center text-base focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="block text-[11px] font-medium text-slate-600 mb-1">ชื่อธีมสี <span class="text-rose-500">*</span></label>
+                            <input type="text" id="newThemeName" required maxlength="25" placeholder="เช่น สตรอว์เบอร์รีนม"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-[11px] font-medium text-slate-600 mb-1">เลือกโทนสีหลัก</label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="color" id="newThemeColorPicker" value="#FB7185" oninput="updateThemePreviewPill()" class="w-10 h-9 rounded-lg border border-slate-200 cursor-pointer bg-white p-0.5 shrink-0">
+                                <div class="flex flex-wrap gap-1">
+                                    <button type="button" onclick="setNewThemePreset('#FB7185', 'สตรอว์เบอร์รีนม', '🍓')" class="w-5 h-5 rounded-full bg-rose-400 border border-white shadow-sm" title="สตรอว์เบอร์รีนม"></button>
+                                    <button type="button" onclick="setNewThemePreset('#38BDF8', 'ท้องฟ้าปุยเมฆ', '☁️')" class="w-5 h-5 rounded-full bg-sky-400 border border-white shadow-sm" title="ท้องฟ้าปุยเมฆ"></button>
+                                    <button type="button" onclick="setNewThemePreset('#A78BFA', 'องุ่นเคียวโฮ', '🍇')" class="w-5 h-5 rounded-full bg-violet-400 border border-white shadow-sm" title="องุ่นเคียวโฮ"></button>
+                                    <button type="button" onclick="setNewThemePreset('#34D399', 'มัทฉะมิ้นต์', '🍵')" class="w-5 h-5 rounded-full bg-emerald-400 border border-white shadow-sm" title="มัทฉะมิ้นต์"></button>
+                                    <button type="button" onclick="setNewThemePreset('#FBBF24', 'เลมอนฮันนี่', '🍋')" class="w-5 h-5 rounded-full bg-amber-400 border border-white shadow-sm" title="เลมอนฮันนี่"></button>
+                                    <button type="button" onclick="setNewThemePreset('#D97706', 'ชานมไข่มุก', '🧋')" class="w-5 h-5 rounded-full bg-amber-600 border border-white shadow-sm" title="ชานมไข่มุก"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white text-xs font-semibold shadow-sm transition">
+                                + เพิ่มธีมสีนี้
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Existing Cute Card Themes -->
+                <div>
+                    <p class="text-xs font-semibold text-slate-600 mb-2">ธีมสีซองจดหมายน่ารักๆ ทั้งหมดในระบบ</p>
+                    <div id="adminThemesList" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: UPLOAD APP ICON FOR HOME SCREEN / DESKTOP -->
+            <div id="adminTab-icon" class="hidden space-y-4">
+                <div class="p-5 rounded-2xl bg-gradient-to-br from-indigo-50/80 to-rose-50/80 border border-indigo-100 flex flex-col sm:flex-row items-center gap-5">
+                    <!-- Realistic Home Screen Icon Preview Mockup -->
+                    <div class="flex flex-col items-center shrink-0 p-4 rounded-3xl bg-gradient-to-b from-slate-800 to-slate-900 shadow-lg border-2 border-slate-700 w-36">
+                        <div id="iconPreviewBox" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 shadow-md flex items-center justify-center overflow-hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                <path d="M12 7.5c-1.2-1.4-3.3-1.4-4.5 0-1.2 1.3-1.2 3.5 0 4.8L12 16.5l4.5-4.2c1.2-1.3 1.2-3.5 0-4.8-1.2-1.4-3.3-1.4-4.5 0z" fill="currentColor" stroke="none"></path>
+                            </svg>
+                        </div>
+                        <span id="iconPreviewTitle" class="text-[11px] font-medium text-white mt-2 truncate max-w-full">กระซิบความในใจ</span>
+                        <span class="text-[9px] text-slate-400 mt-0.5">ตัวอย่างบนหน้าจอ</span>
+                    </div>
+
+                    <!-- Upload Controls -->
+                    <div class="flex-1 space-y-3 text-center sm:text-left">
+                        <h4 class="text-sm font-bold text-slate-800">อัปโหลดรูปไอคอนเว็บแอป (App Icon)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            รูปที่อัปโหลดจะถูกปรับขนาดอัตโนมัติเป็น <strong>ไอคอนหน้าจอหลักมือถือ (Add to Home Screen)</strong>, <strong>ไอคอนทางลัดบนคอมพิวเตอร์</strong> และ <strong>โลโก้ด้านบนของเว็บ</strong> ทันที
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                            <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <span>เลือกรูปภาพไอคอน</span>
+                                <input type="file" id="appIconFileInput" accept="image/*" onchange="handleIconUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetAppIcon()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium transition">
+                                รีเซ็ตไอคอนเริ่มต้น
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How to save to Home Screen / Desktop Tip -->
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs text-amber-900 space-y-1.5">
+                    <p class="font-bold">💡 วิธีบันทึกเว็บแอปลงหน้าจอมือถือหรือคอมพิวเตอร์:</p>
+                    <ul class="list-disc list-inside space-y-1 text-amber-800">
+                        <li><strong>iPhone / iPad (Safari):</strong> กดปุ่มแชร์ (Share) ด้านล่าง → เลือก <em>"เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)"</em></li>
+                        <li><strong>Android (Chrome):</strong> กดจุด 3 จุดมุมขวาบน → เลือก <em>"เพิ่มลงในหน้าจอหลัก (Add to Home screen)"</em></li>
+                        <li><strong>คอมพิวเตอร์ (Chrome / Edge):</strong> กดจุด 3 จุดมุมขวาบน → เลือก <em>"บันทึกและแชร์" → "สร้างทางลัด (Create shortcut)"</em></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC: ONLINE GOOGLE SHEETS (APPS SCRIPT) BACKEND         -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 1. MASTER ADMIN CREDENTIALS & ONLINE CONNECTION CONFIG
+        // =========================================================================
+        const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyVkRzxMl1uNxJNbNLmpvX0IJpQU5CcBojJ4yoaA-FEP51JTHZhLcYiQTqWfkHaLymPdw/exec";
+
+        const MASTER_ADMIN_USER = "krunoon";
+        const MASTER_ADMIN_PASS = "Noon@452656";
+
+        const DEFAULT_SVG_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f43f5e'/%3E%3Cpath d='M32 46s-14-9.2-14-19a8 8 0 0 1 14-5.2A8 8 0 0 1 46 27c0 9.8-14 19-14 19z' fill='white'/%3E%3C/svg%3E";
+
+        const DEFAULT_SITE_TEXT = {
+            siteTitle: "กระซิบความในใจ",
+            siteSubtitle: "พื้นที่ฝากความรู้สึกถึงใครบางคน • ปลอดภัยด้วยรหัสผ่าน",
+            heroBadge: "ความรู้สึกที่ส่งถึงกัน... มีเพียงคนรู้รหัสเท่านั้นที่เปิดอ่านได้",
+            heroTitle: "ฝากข้อความความในใจถึงใครบางคน",
+            heroDesc: "เลือกหัวข้อสถานะ ตั้งรหัสผ่านลับเฉพาะคุณและเขา เพื่อให้มีเพียงคนพิเศษที่เปิดอ่านซองจดหมายนี้ได้",
+            footerText: "กระซิบความในใจ • พื้นที่ปลอดภัยสำหรับทุกความรู้สึก"
+        };
+
+        const DEFAULT_TOPICS = [
+            { label: "แอบชอบ", icon: "💘" },
+            { label: "คนคุย", icon: "💬" },
+            { label: "แฟน / คนรัก", icon: "❤️" },
+            { label: "แฟนเก่า", icon: "🥀" },
+            { label: "เพื่อนสนิท", icon: "🤝" },
+            { label: "ครอบครัว", icon: "🏡" },
+            { label: "ขอโทษ / ขอบคุณ", icon: "🙏" },
+            { label: "อื่นๆ", icon: "✨" }
+        ];
+
+        const DEFAULT_CARD_THEMES = [
+            { id: "rose", name: "กุหลาบละมุน", sticker: "🌷", hex: "#F43F5E", isDefault: true },
+            { id: "peach", name: "พีชอุ่นใจ", sticker: "🍑", hex: "#FB923C", isDefault: true },
+            { id: "lavender", name: "ลาเวนเดอร์", sticker: "🪻", hex: "#8B5CF6", isDefault: true },
+            { id: "sky", name: "ท้องฟ้าใส", sticker: "☁️", hex: "#0EA5E9", isDefault: true },
+            { id: "mint", name: "มัทฉะมิ้นต์", sticker: "🍃", hex: "#10B981", isDefault: true },
+            { id: "butter", name: "บัตเตอร์ครีม", sticker: "🌼", hex: "#EAB308", isDefault: true }
+        ];
+
+        const GLOBAL_MOODS = [
+            {
+                id: "cream-rose",
+                name: "ครีมกุหลาบละมุน",
+                icon: "🌸",
+                bg: "#FAF8F5",
+                image: "radial-gradient(at 0% 0%, rgba(254, 205, 211, 0.35) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(224, 231, 255, 0.4) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(254, 243, 199, 0.35) 0px, transparent 50%)",
+                preview: "linear-gradient(135deg, #FFE4E6, #FAF8F5, #FEF3C7)",
+                themeColor: "#F43F5E"
+            },
+            {
+                id: "cotton-sky",
+                name: "ท้องฟ้าสายไหม",
+                icon: "☁️",
+                bg: "#F0F9FF",
+                image: "radial-gradient(at 0% 0%, rgba(186, 230, 253, 0.5) 0px, transparent 55%), radial-gradient(at 100% 0%, rgba(251, 207, 232, 0.38) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(224, 242, 254, 0.5) 0px, transparent 55%)",
+                preview: "linear-gradient(135deg, #BAE6FD, #F0F9FF, #FCE7F3)",
+                themeColor: "#0EA5E9"
+            },
+            {
+                id: "lavender-dream",
+                name: "ลาเวนเดอร์ฝันหวาน",
+                icon: "🪻",
+                bg: "#F5F3FF",
+                image: "radial-gradient(at 0% 0%, rgba(221, 214, 254, 0.5) 0px, transparent 55%), radial-gradient(at 100% 0%, rgba(251, 207, 232, 0.4) 0px, transparent 50%), radial-gradient(at 50% 100%, rgba(199, 210, 254, 0.35) 0px, transparent 55%)",
+                preview: "linear-gradient(135deg, #DDD6FE, #F5F3FF, #FCE7F3)",
+                themeColor: "#8B5CF6"
+            },
+            {
+                id: "matcha-latte",
+                name: "มัทฉะอบอุ่นใจ",
+                icon: "🍵",
+                bg: "#F0FDF4",
+                image: "radial-gradient(at 0% 0%, rgba(167, 243, 208, 0.45) 0px, transparent 55%), radial-gradient(at 100% 0%, rgba(254, 243, 199, 0.45) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(209, 250, 229, 0.45) 0px, transparent 55%)",
+                preview: "linear-gradient(135deg, #A7F3D0, #F0FDF4, #FEF3C7)",
+                themeColor: "#10B981"
+            },
+            {
+                id: "strawberry-milk",
+                name: "สตรอว์เบอร์รีมิลค์",
+                icon: "🍓",
+                bg: "#FFF1F2",
+                image: "radial-gradient(at 0% 0%, rgba(253, 164, 175, 0.35) 0px, transparent 55%), radial-gradient(at 100% 0%, rgba(254, 215, 170, 0.35) 0px, transparent 50%), radial-gradient(at 50% 100%, rgba(251, 207, 232, 0.4) 0px, transparent 55%)",
+                preview: "linear-gradient(135deg, #FECDD3, #FFF1F2, #FED7AA)",
+                themeColor: "#FB7185"
+            },
+            {
+                id: "honey-peach",
+                name: "เลมอนพีชสดใส",
+                icon: "🍑",
+                bg: "#FFFBEB",
+                image: "radial-gradient(at 0% 0%, rgba(253, 230, 138, 0.45) 0px, transparent 55%), radial-gradient(at 100% 0%, rgba(254, 205, 211, 0.35) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(254, 215, 170, 0.4) 0px, transparent 55%)",
+                preview: "linear-gradient(135deg, #FDE68A, #FFFBEB, #FECDD3)",
+                themeColor: "#F59E0B"
+            }
+        ];
+
+        // =========================================================================
+        // 2. APPLICATION STATE
+        // =========================================================================
+        let confessions = [];
+        let topics = JSON.parse(JSON.stringify(DEFAULT_TOPICS));
+        let cardThemes = JSON.parse(JSON.stringify(DEFAULT_CARD_THEMES));
+        let siteText = { ...DEFAULT_SITE_TEXT };
+        let extraPageNotes = [];
+        let activeGlobalMood = "cream-rose";
+        let customAppIcon = "";
+
+        let isAdmin = false;
+        let currentFilterStatus = "ทั้งหมด";
+        let selectedWriteTheme = "rose";
+        let selectedEditTheme = "rose";
+        let currentUnlockTargetId = null;
+        let currentReaderId = null;
+        let pendingDeleteId = null;
+        let unlockedIds = new Set();
+        let isSyncing = false;
+        let gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
+
+        // =========================================================================
+        // 3. ONLINE BACKEND BRIDGE (GOOGLE APPS SCRIPT)
+        // =========================================================================
+        function getBackendMode() {
+            if (typeof google !== "undefined" && google.script && google.script.run) {
+                return "gas-native";
+            }
+            if (gasWebAppUrl && gasWebAppUrl.trim() !== "") {
+                return "gas-url";
+            }
+            return "offline";
+        }
+
+        function setSyncIndicator(state, label) {
+            const dot = document.getElementById("syncStatusDot");
+            const text = document.getElementById("syncStatusText");
+            const btn = document.getElementById("syncStatusBtn");
+            if (!dot || !text || !btn) return;
+
+            dot.className = "w-2 h-2 rounded-full";
+            btn.className = "px-3 py-2 rounded-2xl border text-xs font-medium transition flex items-center gap-1.5";
+
+            if (state === "loading") {
+                dot.classList.add("bg-amber-400", "animate-pulse");
+                btn.classList.add("bg-amber-50/90", "border-amber-200/80", "text-amber-700");
+                text.textContent = label || "กำลังซิงค์...";
+            } else if (state === "error") {
+                dot.classList.add("bg-rose-500");
+                btn.classList.add("bg-rose-50/90", "hover:bg-rose-100/80", "border-rose-200/80", "text-rose-700");
+                text.textContent = label || "เชื่อมต่อขัดข้อง";
+            } else {
+                dot.classList.add("bg-emerald-500");
+                btn.classList.add("bg-emerald-50/90", "hover:bg-emerald-100/80", "border-emerald-200/80", "text-emerald-700");
+                text.textContent = label || "ออนไลน์";
+            }
+        }
+
+        function callBackend(action, params = {}) {
+            const mode = getBackendMode();
+            const authObj = isAdmin ? { user: MASTER_ADMIN_USER, pass: MASTER_ADMIN_PASS } : null;
+
+            if (mode === "gas-native") {
+                return new Promise((resolve, reject) => {
+                    const runner = google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : String(err))));
+
+                    if (action === "getAll") runner.getAllData();
+                    else if (action === "addConfession") runner.addConfession(params.payload);
+                    else if (action === "updateConfession") runner.updateConfession(params.id, params.payload, authObj);
+                    else if (action === "deleteConfession") runner.deleteConfession(params.id, authObj);
+                    else if (action === "saveAppConfig") runner.saveAppConfig(params.config, authObj);
+                    else reject(new Error("Unknown action"));
+                });
+            }
+
+            if (mode === "gas-url") {
+                const parseJsonResponse = async (r) => {
+                    const text = await r.text();
+                    try {
+                        return JSON.parse(text);
+                    } catch (err) {
+                        throw new Error("เซิร์ฟเวอร์ตอบกลับไม่ถูกต้อง กรุณาตรวจสอบสิทธิ์การ Deploy Web App เป็น 'ทุกคน (Anyone)'");
+                    }
+                };
+
+                if (action === "getAll") {
+                    const sep = gasWebAppUrl.includes("?") ? "&" : "?";
+                    return fetch(`${gasWebAppUrl}${sep}action=getAll&t=${Date.now()}`, {
+                        method: "GET",
+                        redirect: "follow",
+                        cache: "no-store"
+                    }).then(parseJsonResponse);
+                }
+
+                return fetch(gasWebAppUrl, {
+                    method: "POST",
+                    redirect: "follow",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action,
+                        id: params.id,
+                        payload: params.payload,
+                        config: params.config,
+                        auth: authObj
+                    })
+                }).then(parseJsonResponse);
+            }
+
+            return Promise.reject(new Error("ยังไม่ได้เชื่อมต่อลิงก์ Google Apps Script"));
+        }
+
+        async function refreshFromBackend(showSuccessToast = false) {
+            if (isSyncing) return;
+            isSyncing = true;
+            setSyncIndicator("loading", "กำลังซิงค์...");
+
+            try {
+                const res = await callBackend("getAll");
+                if (!res || res.ok === false) {
+                    throw new Error((res && res.error) ? res.error : "ไม่สามารถโหลดข้อมูลจาก Google Sheets ได้");
+                }
+
+                confessions = Array.isArray(res.confessions) ? res.confessions : [];
+                applyServerConfig(res.config || {});
+                renderAll();
+                setSyncIndicator("online", "ออนไลน์");
+
+                if (showSuccessToast) {
+                    showToast("อัปเดตข้อมูลออนไลน์ล่าสุดเรียบร้อยแล้ว", "success");
+                }
+            } catch (err) {
+                console.error("Sync error:", err);
+                setSyncIndicator("error", "ลองเชื่อมต่อใหม่");
+                if (showSuccessToast || confessions.length === 0) {
+                    showToast(err.message || "เชื่อมต่อฐานข้อมูลออนไลน์ไม่สำเร็จ", "error");
+                }
+                renderAll();
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        function applyServerConfig(cfg) {
+            if (Array.isArray(cfg.topics) && cfg.topics.length > 0) {
+                topics = cfg.topics;
+            } else {
+                topics = JSON.parse(JSON.stringify(DEFAULT_TOPICS));
+            }
+
+            if (Array.isArray(cfg.cardThemes) && cfg.cardThemes.length > 0) {
+                cardThemes = cfg.cardThemes;
+            } else {
+                cardThemes = JSON.parse(JSON.stringify(DEFAULT_CARD_THEMES));
+            }
+
+            if (cfg.siteText && typeof cfg.siteText === "object") {
+                siteText = { ...DEFAULT_SITE_TEXT, ...cfg.siteText };
+            } else {
+                siteText = { ...DEFAULT_SITE_TEXT };
+            }
+
+            if (Array.isArray(cfg.extraPageNotes)) {
+                extraPageNotes = cfg.extraPageNotes;
+            } else {
+                extraPageNotes = [];
+            }
+
+            if (typeof cfg.globalMood === "string" && cfg.globalMood) {
+                activeGlobalMood = cfg.globalMood;
+            } else {
+                activeGlobalMood = "cream-rose";
+            }
+
+            if (typeof cfg.appIcon === "string") {
+                customAppIcon = cfg.appIcon;
+            } else {
+                customAppIcon = "";
+            }
+        }
+
+        async function persistConfigToServer(partialConfig, successMessage) {
+            if (!isAdmin) return false;
+            setSyncIndicator("loading", "กำลังบันทึก...");
+            try {
+                const res = await callBackend("saveAppConfig", { config: partialConfig });
+                if (!res || res.ok === false) {
+                    throw new Error((res && res.error) ? res.error : "บันทึกการตั้งค่าไม่สำเร็จ");
+                }
+                setSyncIndicator("online", "ออนไลน์");
+                if (successMessage) {
+                    showToast(successMessage, "success");
+                }
+                return true;
+            } catch (err) {
+                console.error("Save config error:", err);
+                setSyncIndicator("error", "บันทึกไม่สำเร็จ");
+                showToast(err.message || "ไม่สามารถบันทึกการตั้งค่าออนไลน์ได้", "error");
+                return false;
+            }
+        }
+
+        // =========================================================================
+        // 4. UTILITIES & COLOR HELPERS
+        // =========================================================================
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function hexToRgba(hex, alpha) {
+            const clean = String(hex || "#F43F5E").replace("#", "");
+            const full = clean.length === 3
+                ? clean.split("").map((c) => c + c).join("")
+                : clean.padEnd(6, "0").slice(0, 6);
+            const r = parseInt(full.slice(0, 2), 16) || 244;
+            const g = parseInt(full.slice(2, 4), 16) || 63;
+            const b = parseInt(full.slice(4, 6), 16) || 94;
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        function getThemeObj(themeId) {
+            return cardThemes.find((t) => t.id === themeId) || cardThemes[0] || DEFAULT_CARD_THEMES[0];
+        }
+
+        function getTopicIcon(statusLabel) {
+            const found = topics.find((t) => t.label === statusLabel);
+            return found ? found.icon : "💌";
+        }
+
+        function formatRelativeTime(timestamp) {
+            const ts = Number(timestamp) || Date.now();
+            const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+            if (diffSec < 60) return "เมื่อสักครู่";
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} นาทีที่แล้ว`;
+            const diffHour = Math.floor(diffMin / 60);
+            if (diffHour < 24) return `${diffHour} ชั่วโมงที่แล้ว`;
+            const diffDay = Math.floor(diffHour / 24);
+            if (diffDay < 7) return `${diffDay} วันที่แล้ว`;
+            const d = new Date(ts);
+            return d.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" });
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toastContainer");
+            if (!container) return;
+
+            const colors = {
+                success: "bg-emerald-600 text-white border-emerald-500",
+                error: "bg-rose-600 text-white border-rose-500",
+                info: "bg-slate-800 text-white border-slate-700"
+            };
+            const icons = { success: "✓", error: "!", info: "💌" };
+
+            const toast = document.createElement("div");
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium animate-fade-in max-w-xs sm:max-w-sm ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold shrink-0">${icons[type] || icons.info}</span><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(8px)";
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove("hidden");
+            el.classList.add("flex");
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add("hidden");
+            el.classList.remove("flex");
+        }
+
+        function isAnyModalOpen() {
+            const modalIds = ["writeModal", "unlockModal", "readerModal", "adminModal", "editModal", "deleteConfirmModal", "adminSettingsModal"];
+            return modalIds.some((id) => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains("hidden");
+            });
+        }
+
+        // =========================================================================
+        // 5. RENDERING FUNCTIONS
+        // =========================================================================
+        function renderAll() {
+            applySiteText();
+            applyGlobalMood(activeGlobalMood);
+            applyAppIcon(customAppIcon);
+            renderExtraPageNotes();
+            renderTopicFilterPills();
+            renderTopicSelects();
+            renderThemeSelectors();
+            renderAdminHeaderState();
+            renderMessages();
+        }
+
+        function applySiteText() {
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            setTxt("siteTitleDisplay", siteText.siteTitle);
+            setTxt("siteSubtitleDisplay", siteText.siteSubtitle);
+            setTxt("heroBadgeDisplay", siteText.heroBadge);
+            setTxt("heroTitleDisplay", siteText.heroTitle);
+            setTxt("heroDescDisplay", siteText.heroDesc);
+            setTxt("footerTextDisplay", siteText.footerText);
+            setTxt("iconPreviewTitle", siteText.siteTitle);
+            document.title = `${siteText.siteTitle} | พื้นที่ฝากความรู้สึกถึงกันและกัน`;
+
+            const appTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+            const appNameMeta = document.querySelector('meta[name="application-name"]');
+            if (appTitleMeta) appTitleMeta.setAttribute("content", siteText.siteTitle);
+            if (appNameMeta) appNameMeta.setAttribute("content", siteText.siteTitle);
+        }
+
+        function applyGlobalMood(moodId) {
+            const mood = GLOBAL_MOODS.find((m) => m.id === moodId) || GLOBAL_MOODS[0];
+            activeGlobalMood = mood.id;
+            document.body.style.backgroundColor = mood.bg;
+            document.body.style.backgroundImage = mood.image;
+
+            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeColorMeta) themeColorMeta.setAttribute("content", mood.themeColor);
+        }
+
+        function applyAppIcon(dataUrl) {
+            const hasCustom = Boolean(dataUrl && dataUrl.startsWith("data:image/"));
+            const iconHref = hasCustom ? dataUrl : DEFAULT_SVG_ICON;
+
+            const favicon = document.getElementById("appFavicon");
+            const touchIcon = document.getElementById("appleTouchIcon");
+            if (favicon) {
+                favicon.type = hasCustom ? "image/png" : "image/svg+xml";
+                favicon.href = iconHref;
+            }
+            if (touchIcon) {
+                touchIcon.href = iconHref;
+            }
+
+            const defaultSvgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7.5c-1.2-1.4-3.3-1.4-4.5 0-1.2 1.3-1.2 3.5 0 4.8L12 16.5l4.5-4.2c1.2-1.3 1.2-3.5 0-4.8-1.2-1.4-3.3-1.4-4.5 0z" fill="currentColor" stroke="none"></path></svg>`;
+            const headerBox = document.getElementById("headerLogoContainer");
+            const previewBox = document.getElementById("iconPreviewBox");
+
+            if (headerBox) {
+                headerBox.innerHTML = hasCustom
+                    ? `<img src="${dataUrl}" alt="App Icon" class="w-full h-full object-cover">`
+                    : defaultSvgMarkup;
+            }
+            if (previewBox) {
+                previewBox.innerHTML = hasCustom
+                    ? `<img src="${dataUrl}" alt="Icon Preview" class="w-full h-full object-cover">`
+                    : `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7.5c-1.2-1.4-3.3-1.4-4.5 0-1.2 1.3-1.2 3.5 0 4.8L12 16.5l4.5-4.2c1.2-1.3 1.2-3.5 0-4.8-1.2-1.4-3.3-1.4-4.5 0z" fill="currentColor" stroke="none"></path></svg>`;
+            }
+
+            // อัปเดต PWA Manifest แบบไดนามิกสำหรับ Add to Home Screen / Create Shortcut
+            try {
+                const mood = GLOBAL_MOODS.find((m) => m.id === activeGlobalMood) || GLOBAL_MOODS[0];
+                const manifestObj = {
+                    name: siteText.siteTitle,
+                    short_name: siteText.siteTitle.slice(0, 14),
+                    display: "standalone",
+                    background_color: mood.bg,
+                    theme_color: mood.themeColor,
+                    icons: [
+                        { src: iconHref, sizes: "192x192", type: hasCustom ? "image/png" : "image/svg+xml" },
+                        { src: iconHref, sizes: "512x512", type: hasCustom ? "image/png" : "image/svg+xml" }
+                    ]
+                };
+                const manifestEl = document.getElementById("appManifest");
+                if (manifestEl) {
+                    const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                    if (manifestEl.dataset.blobUrl) {
+                        URL.revokeObjectURL(manifestEl.dataset.blobUrl);
+                    }
+                    const url = URL.createObjectURL(blob);
+                    manifestEl.href = url;
+                    manifestEl.dataset.blobUrl = url;
+                }
+            } catch (e) {
+                // ข้ามกรณีสภาพแวดล้อมไม่รองรับ Blob Manifest
+            }
+        }
+
+        function renderExtraPageNotes() {
+            const container = document.getElementById("extraPageNotesContainer");
+            if (!container) return;
+
+            if (!extraPageNotes.length) {
+                container.innerHTML = "";
+                return;
+            }
+
+            container.innerHTML = extraPageNotes.map((note) => {
+                const adminActions = isAdmin
+                    ? `<div class="flex items-center gap-1 shrink-0 ml-2">
+                            <button type="button" onclick="editExtraPageNoteFromHome('${escapeHtml(note.id)}')" class="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs transition" title="แก้ไขประกาศนี้">✏️</button>
+                            <button type="button" onclick="deleteExtraPageNote('${escapeHtml(note.id)}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs transition" title="ลบประกาศนี้">🗑️</button>
+                       </div>`
+                    : "";
+
+                return `
+                    <div class="bg-white/85 backdrop-blur-sm rounded-2xl px-4 py-3 border border-rose-100/90 shadow-sm flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <span class="text-lg leading-none mt-0.5 shrink-0">${escapeHtml(note.icon || "📌")}</span>
+                            <div class="min-w-0">
+                                ${note.title ? `<p class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtml(note.title)}</p>` : ""}
+                                <p class="text-xs sm:text-sm text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(note.content)}</p>
+                            </div>
+                        </div>
+                        ${adminActions}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderAdminHeaderState() {
+            const banner = document.getElementById("adminBanner");
+            const controls = document.getElementById("adminControls");
+            if (!banner || !controls) return;
+
+            if (isAdmin) {
+                banner.classList.remove("hidden");
+                controls.innerHTML = `
+                    <button onclick="openAdminSettingsModal('pagetext')" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition flex items-center gap-1.5 active:scale-95">
+                        <span>👑</span>
+                        <span>ตั้งค่าใจถึงกัน</span>
+                    </button>
+                `;
+            } else {
+                banner.classList.add("hidden");
+                controls.innerHTML = `
+                    <button onclick="openAdminModal()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/80 transition flex items-center gap-1.5 active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span>ใจถึงกัน</span>
+                    </button>
+                `;
+            }
+        }
+
+        function renderTopicFilterPills() {
+            const container = document.getElementById("statusFilterContainer");
+            if (!container) return;
+
+            const allLabels = ["ทั้งหมด", ...topics.map((t) => t.label)];
+            if (!allLabels.includes(currentFilterStatus)) {
+                currentFilterStatus = "ทั้งหมด";
+            }
+
+            container.innerHTML = allLabels.map((label) => {
+                const isActive = currentFilterStatus === label;
+                const icon = label === "ทั้งหมด" ? "✨" : getTopicIcon(label);
+                const cls = isActive
+                    ? "bg-slate-800 text-white border-slate-800 shadow-sm"
+                    : "bg-slate-50/90 text-slate-600 hover:bg-rose-50 hover:text-rose-700 border-slate-200/80";
+
+                return `
+                    <button type="button" onclick="selectFilterStatus('${escapeHtml(label)}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition whitespace-nowrap flex items-center gap-1.5 shrink-0 ${cls}">
+                        <span>${escapeHtml(icon)}</span>
+                        <span>${escapeHtml(label)}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderTopicSelects() {
+            const optionsHtml = topics.map((t) =>
+                `<option value="${escapeHtml(t.label)}">${escapeHtml(t.icon)} ${escapeHtml(t.label)}</option>`
+            ).join("");
+
+            const writeSelect = document.getElementById("inputStatus");
+            const editSelect = document.getElementById("editStatus");
+            if (writeSelect) {
+                const prev = writeSelect.value;
+                writeSelect.innerHTML = optionsHtml;
+                if (prev && topics.some((t) => t.label === prev)) writeSelect.value = prev;
+            }
+            if (editSelect) {
+                const prev = editSelect.value;
+                editSelect.innerHTML = optionsHtml;
+                if (prev && topics.some((t) => t.label === prev)) editSelect.value = prev;
+            }
+        }
+
+        function renderThemeSelectors() {
+            const renderInto = (containerId, activeId, isEdit) => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                container.innerHTML = cardThemes.map((t) => {
+                    const isSelected = t.id === activeId;
+                    const borderStyle = isSelected
+                        ? `border-color: ${t.hex}; background-color: ${hexToRgba(t.hex, 0.16)}; box-shadow: 0 0 0 2px ${hexToRgba(t.hex, 0.3)};`
+                        : `border-color: #E2E8F0; background-color: #FFFFFF;`;
+
+                    return `
+                        <button type="button" onclick="selectCardTheme('${escapeHtml(t.id)}', ${isEdit})"
+                            style="${borderStyle}"
+                            class="px-3 py-1.5 rounded-xl border text-xs font-medium text-slate-700 transition flex items-center gap-1.5 hover:scale-[1.02]">
+                            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style="background-color:${escapeHtml(t.hex)}"></span>
+                            <span>${escapeHtml(t.sticker || "💌")}</span>
+                            <span>${escapeHtml(t.name)}</span>
+                        </button>
+                    `;
+                }).join("");
+            };
+
+            if (!cardThemes.some((t) => t.id === selectedWriteTheme)) {
+                selectedWriteTheme = cardThemes[0]?.id || "rose";
+            }
+            if (!cardThemes.some((t) => t.id === selectedEditTheme)) {
+                selectedEditTheme = cardThemes[0]?.id || "rose";
+            }
+
+            renderInto("themeSelector", selectedWriteTheme, false);
+            renderInto("editThemeSelector", selectedEditTheme, true);
+        }
+
+        function selectCardTheme(themeId, isEdit) {
+            if (isEdit) {
+                selectedEditTheme = themeId;
+            } else {
+                selectedWriteTheme = themeId;
+            }
+            renderThemeSelectors();
+        }
+
+        function selectFilterStatus(status) {
+            currentFilterStatus = status;
+            renderTopicFilterPills();
+            renderMessages();
+        }
+
+        function handleFilterChange() {
+            renderMessages();
+        }
+
+        function renderMessages() {
+            const grid = document.getElementById("messagesGrid");
+            const emptyState = document.getElementById("emptyState");
+            const totalCountEl = document.getElementById("totalCount");
+            if (!grid || !emptyState) return;
+
+            const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+            const filtered = confessions.filter((item) => {
+                const matchStatus = currentFilterStatus === "ทั้งหมด" || item.status === currentFilterStatus;
+                if (!matchStatus) return false;
+                if (!query) return true;
+
+                const hay = [item.recipient, item.sender, item.status, item.hint]
+                    .concat(isAdmin || unlockedIds.has(item.id) ? [item.message] : [])
+                    .join(" ")
+                    .toLowerCase();
+                return hay.includes(query);
+            });
+
+            if (totalCountEl) totalCountEl.textContent = String(filtered.length);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map((item) => {
+                const theme = getThemeObj(item.theme);
+                const canRead = isAdmin || unlockedIds.has(item.id);
+                const topicIcon = getTopicIcon(item.status);
+                const safeId = escapeHtml(item.id);
+
+                const topBarStyle = `background: linear-gradient(90deg, ${theme.hex}, ${hexToRgba(theme.hex, 0.55)});`;
+                const badgeStyle = `background-color: ${hexToRgba(theme.hex, 0.14)}; color: #1E293B; border-color: ${hexToRgba(theme.hex, 0.3)};`;
+                const cardTint = `background: linear-gradient(180deg, ${hexToRgba(theme.hex, 0.08)} 0%, rgba(255,255,255,0.96) 38%); border-color: ${hexToRgba(theme.hex, 0.25)};`;
+
+                const adminBarHtml = isAdmin
+                    ? `<div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+                            <span class="px-2 py-0.5 rounded-lg bg-indigo-950 text-amber-300 font-mono font-bold tracking-wider truncate max-w-[55%]" title="รหัสผ่านที่ผู้เขียนตั้ง">🔑 ${escapeHtml(item.passcode)}</span>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="event.stopPropagation(); openEditModal('${safeId}')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold transition">✏️ แก้ไข</button>
+                                <button type="button" onclick="event.stopPropagation(); openDeleteConfirm('${safeId}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition">🗑️</button>
+                            </div>
+                       </div>`
+                    : "";
+
+                const bodyPreviewHtml = canRead
+                    ? `<p class="text-xs sm:text-sm text-slate-700 line-clamp-3 leading-relaxed whitespace-pre-line min-h-[3.75rem]">${escapeHtml(item.message)}</p>`
+                    : `<div class="relative min-h-[3.75rem] flex items-center justify-center rounded-2xl bg-slate-50/90 border border-slate-100 px-3 py-3 overflow-hidden">
+                            <p class="secret-blur text-xs text-slate-500 leading-relaxed select-none text-center">ความในใจนี้ถูกผนึกซองด้วยรหัสผ่านพิเศษ เฉพาะคนที่รู้รหัสเท่านั้นจึงจะสามารถเปิดอ่านข้อความฉบับนี้ได้</p>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center bg-white/45 backdrop-blur-[1px] px-2 text-center">
+                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-semibold shadow-sm">
+                                    🔒 ล็อกด้วยรหัสผ่าน
+                                </span>
+                                ${item.hint ? `<span class="text-[11px] text-amber-800 bg-amber-50/95 border border-amber-200/80 px-2.5 py-0.5 rounded-full mt-1.5 max-w-full truncate">💡 ${escapeHtml(item.hint)}</span>` : ""}
+                            </div>
+                       </div>`;
+
+                const actionFooter = canRead
+                    ? `<span class="text-xs font-semibold text-emerald-600 flex items-center gap-1">🔓 เปิดอ่านเต็มฉบับ →</span>`
+                    : `<span class="text-xs font-semibold text-rose-600 flex items-center gap-1">🔑 ใส่รหัสผ่านเพื่ออ่าน →</span>`;
+
+                return `
+                    <article onclick="handleCardClick('${safeId}')" style="${cardTint}"
+                        class="group relative rounded-3xl border shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer overflow-hidden flex flex-col justify-between p-5">
+                        <div class="absolute top-0 left-0 right-0 h-1.5" style="${topBarStyle}"></div>
+
+                        <div>
+                            <!-- Top Meta -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span style="${badgeStyle}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border truncate max-w-[70%]">
+                                    <span>${escapeHtml(topicIcon)}</span>
+                                    <span class="truncate">${escapeHtml(item.status)}</span>
+                                </span>
+                                <span class="text-[11px] text-slate-400 shrink-0 flex items-center gap-1">
+                                    <span>${escapeHtml(theme.sticker || "💌")}</span>
+                                    <span>${escapeHtml(formatRelativeTime(item.createdAt))}</span>
+                                </span>
+                            </div>
+
+                            <!-- Recipient & Sender -->
+                            <div class="mb-3">
+                                <h3 class="text-base font-bold text-slate-800 group-hover:text-rose-600 transition truncate">
+                                    ถึง: ${escapeHtml(item.recipient)}
+                                </h3>
+                                <p class="text-xs text-slate-500 truncate mt-0.5">
+                                    จาก: ${escapeHtml(item.sender || "ผู้ไม่ประสงค์ออกนาม")}
+                                </p>
+                            </div>
+
+                            <!-- Secret / Unlocked Preview -->
+                            ${bodyPreviewHtml}
+                        </div>
+
+                        <div class="mt-3.5">
+                            <div class="flex items-center justify-between">
+                                ${actionFooter}
+                                ${isAdmin ? `<span class="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">👑 ใจถึงกัน</span>` : ""}
+                            </div>
+                            ${adminBarHtml}
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // =========================================================================
+        // 6. WRITE, UNLOCK & READ CONFESSIONS
+        // =========================================================================
+        function openWriteModal() {
+            const form = document.getElementById("writeForm");
+            if (form) form.reset();
+            updateCharCount();
+            renderTopicSelects();
+            renderThemeSelectors();
+            openModal("writeModal");
+            setTimeout(() => document.getElementById("inputRecipient")?.focus(), 100);
+        }
+
+        function updateCharCount() {
+            const msg = document.getElementById("inputMessage")?.value || "";
+            const counter = document.getElementById("charCount");
+            if (counter) counter.textContent = `${msg.length} / 1000`;
+        }
+
+        async function submitConfession(event) {
+            event.preventDefault();
+            const btn = document.getElementById("submitConfessionBtn");
+            const payload = {
+                recipient: (document.getElementById("inputRecipient")?.value || "").trim(),
+                sender: (document.getElementById("inputSender")?.value || "").trim() || "ผู้ไม่ประสงค์ออกนาม",
+                status: document.getElementById("inputStatus")?.value || (topics[0]?.label || "อื่นๆ"),
+                message: (document.getElementById("inputMessage")?.value || "").trim(),
+                passcode: (document.getElementById("inputPasscode")?.value || "").trim(),
+                hint: (document.getElementById("inputHint")?.value || "").trim(),
+                theme: selectedWriteTheme
+            };
+
+            if (!payload.recipient || !payload.message || !payload.passcode) {
+                showToast("กรุณากรอกชื่อผู้รับ ข้อความ และรหัสผ่านให้ครบถ้วน", "error");
+                return;
+            }
+
+            const originalText = btn ? btn.textContent : "";
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "กำลังส่งข้อความ...";
+            }
+
+            try {
+                const res = await callBackend("addConfession", { payload });
+                if (!res || res.ok === false) {
+                    throw new Error((res && res.error) ? res.error : "ส่งข้อความไม่สำเร็จ");
+                }
+
+                if (res.item) {
+                    confessions.unshift(res.item);
+                    unlockedIds.add(res.item.id);
+                }
+                closeModal("writeModal");
+                renderMessages();
+                showToast("ส่งความในใจเรียบร้อยแล้ว 💌", "success");
+                refreshFromBackend(false);
+            } catch (err) {
+                showToast(err.message || "เกิดข้อผิดพลาดในการส่งข้อความ", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            }
+        }
+
+        function handleCardClick(id) {
+            const item = confessions.find((c) => c.id === id);
+            if (!item) return;
+
+            if (isAdmin || unlockedIds.has(item.id)) {
+                openReaderModal(item);
+            } else {
+                openUnlockModal(item);
+            }
+        }
+
+        function openUnlockModal(item) {
+            currentUnlockTargetId = item.id;
+            const recEl = document.getElementById("unlockRecipient");
+            const hintBox = document.getElementById("unlockHintBox");
+            const hintText = document.getElementById("unlockHintText");
+            const input = document.getElementById("unlockPasscodeInput");
+            const errEl = document.getElementById("unlockErrorMsg");
+
+            if (recEl) recEl.textContent = item.recipient;
+            if (hintBox && hintText) {
+                if (item.hint) {
+                    hintText.textContent = item.hint;
+                    hintBox.classList.remove("hidden");
+                } else {
+                    hintBox.classList.add("hidden");
+                }
+            }
+            if (input) {
+                input.value = "";
+                input.type = "password";
+            }
+            if (errEl) errEl.classList.add("hidden");
+
+            openModal("unlockModal");
+            setTimeout(() => input?.focus(), 100);
+        }
+
+        function toggleUnlockPasswordVisibility() {
+            const input = document.getElementById("unlockPasscodeInput");
+            if (!input) return;
+            input.type = input.type === "password" ? "text" : "password";
+        }
+
+        function verifyPasscode(event) {
+            event.preventDefault();
+            const item = confessions.find((c) => c.id === currentUnlockTargetId);
+            if (!item) return;
+
+            const entered = (document.getElementById("unlockPasscodeInput")?.value || "").trim();
+            const errEl = document.getElementById("unlockErrorMsg");
+            const box = document.getElementById("unlockModalBox");
+
+            if (entered === String(item.passcode).trim()) {
+                unlockedIds.add(item.id);
+                closeModal("unlockModal");
+                renderMessages();
+                openReaderModal(item);
+                showToast("ปลดล็อกซองความในใจสำเร็จ 🔓", "success");
+            } else {
+                if (errEl) errEl.classList.remove("hidden");
+                if (box) {
+                    box.classList.remove("animate-shake");
+                    void box.offsetWidth;
+                    box.classList.add("animate-shake");
+                }
+            }
+        }
+
+        function openReaderModal(item) {
+            currentReaderId = item.id;
+            const theme = getThemeObj(item.theme);
+            const topicIcon = getTopicIcon(item.status);
+
+            const cardContainer = document.getElementById("readerCardContainer");
+            const badge = document.getElementById("readerStatusBadge");
+            const timeEl = document.getElementById("readerTime");
+            const recEl = document.getElementById("readerRecipient");
+            const senderEl = document.getElementById("readerSender");
+            const bodyEl = document.getElementById("readerMessageBody");
+            const adminPassBox = document.getElementById("readerAdminPasscode");
+            const adminPassVal = document.getElementById("readerPasscodeVal");
+            const editBtn = document.getElementById("readerEditBtn");
+            const delBtn = document.getElementById("readerDeleteBtn");
+
+            if (cardContainer) {
+                cardContainer.style.borderColor = hexToRgba(theme.hex, 0.35);
+            }
+            if (badge) {
+                badge.textContent = `${topicIcon} ${item.status} ${theme.sticker || ""}`;
+                badge.style.backgroundColor = hexToRgba(theme.hex, 0.16);
+                badge.style.color = "#1E293B";
+            }
+            if (timeEl) timeEl.textContent = formatRelativeTime(item.createdAt);
+            if (recEl) recEl.textContent = item.recipient;
+            if (senderEl) senderEl.textContent = item.sender || "ผู้ไม่ประสงค์ออกนาม";
+            if (bodyEl) bodyEl.textContent = item.message;
+
+            if (isAdmin) {
+                if (adminPassBox) adminPassBox.classList.remove("hidden");
+                if (adminPassVal) adminPassVal.textContent = item.passcode;
+                if (editBtn) editBtn.classList.remove("hidden");
+                if (delBtn) delBtn.classList.remove("hidden");
+            } else {
+                if (adminPassBox) adminPassBox.classList.add("hidden");
+                if (editBtn) editBtn.classList.add("hidden");
+                if (delBtn) delBtn.classList.add("hidden");
+            }
+
+            openModal("readerModal");
+        }
+
+        async function copyReaderMessage() {
+            const item = confessions.find((c) => c.id === currentReaderId);
+            if (!item) return;
+
+            const textToCopy = `ถึง: ${item.recipient}\nจาก: ${item.sender || "ผู้ไม่ประสงค์ออกนาม"}\nหัวข้อ: ${item.status}\n\n${item.message}`;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(textToCopy);
+                } else {
+                    const ta = document.createElement("textarea");
+                    ta.value = textToCopy;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    ta.remove();
+                }
+                showToast("คัดลอกข้อความเรียบร้อยแล้ว", "success");
+            } catch (err) {
+                showToast("ไม่สามารถคัดลอกข้อความได้", "error");
+            }
+        }
+
+        // =========================================================================
+        // 7. ADMIN AUTHENTICATION ("ใจถึงกัน") & MESSAGE MANAGEMENT
+        // =========================================================================
+        function openAdminModal() {
+            const userEl = document.getElementById("adminUsername");
+            const passEl = document.getElementById("adminPassword");
+            const errEl = document.getElementById("adminErrorMsg");
+            if (userEl) userEl.value = "";
+            if (passEl) passEl.value = "";
+            if (errEl) errEl.classList.add("hidden");
+            openModal("adminModal");
+            setTimeout(() => userEl?.focus(), 100);
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const user = (document.getElementById("adminUsername")?.value || "").trim();
+            const pass = document.getElementById("adminPassword")?.value || "";
+            const errEl = document.getElementById("adminErrorMsg");
+            const box = document.getElementById("adminModalBox");
+
+            if (user === MASTER_ADMIN_USER && pass === MASTER_ADMIN_PASS) {
+                isAdmin = true;
+                closeModal("adminModal");
+                renderAll();
+                showToast("ยินดีต้อนรับ ใจถึงกัน (krunoon) 👑", "success");
+            } else {
+                if (errEl) errEl.classList.remove("hidden");
+                if (box) {
+                    box.classList.remove("animate-shake");
+                    void box.offsetWidth;
+                    box.classList.add("animate-shake");
+                }
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            closeModal("adminSettingsModal");
+            renderAll();
+            showToast("ออกจากระบบใจถึงกันเรียบร้อยแล้ว", "info");
+        }
+
+        function editFromReader() {
+            if (!isAdmin || !currentReaderId) return;
+            closeModal("readerModal");
+            openEditModal(currentReaderId);
+        }
+
+        function deleteFromReader() {
+            if (!isAdmin || !currentReaderId) return;
+            closeModal("readerModal");
+            openDeleteConfirm(currentReaderId);
+        }
+
+        function openEditModal(id) {
+            if (!isAdmin) return;
+            const item = confessions.find((c) => c.id === id);
+            if (!item) return;
+
+            renderTopicSelects();
+            document.getElementById("editMessageId").value = item.id;
+            document.getElementById("editRecipient").value = item.recipient;
+            document.getElementById("editSender").value = item.sender || "";
+            document.getElementById("editMessageBody").value = item.message;
+            document.getElementById("editPasscode").value = item.passcode;
+            document.getElementById("editHint").value = item.hint || "";
+
+            const statusSelect = document.getElementById("editStatus");
+            if (statusSelect) {
+                if (!topics.some((t) => t.label === item.status)) {
+                    const opt = document.createElement("option");
+                    opt.value = item.status;
+                    opt.textContent = `💌 ${item.status}`;
+                    statusSelect.appendChild(opt);
+                }
+                statusSelect.value = item.status;
+            }
+
+            selectedEditTheme = item.theme || (cardThemes[0]?.id || "rose");
+            renderThemeSelectors();
+            openModal("editModal");
+        }
+
+        async function saveEditedConfession(event) {
+            event.preventDefault();
+            if (!isAdmin) return;
+
+            const id = document.getElementById("editMessageId").value;
+            const btn = document.getElementById("saveEditBtn");
+            const payload = {
+                recipient: (document.getElementById("editRecipient").value || "").trim(),
+                sender: (document.getElementById("editSender").value || "").trim() || "ผู้ไม่ประสงค์ออกนาม",
+                status: document.getElementById("editStatus").value,
+                message: (document.getElementById("editMessageBody").value || "").trim(),
+                passcode: (document.getElementById("editPasscode").value || "").trim(),
+                hint: (document.getElementById("editHint").value || "").trim(),
+                theme: selectedEditTheme
+            };
+
+            if (!payload.recipient || !payload.message || !payload.passcode) {
+                showToast("กรุณากรอกข้อมูลสำคัญให้ครบถ้วน", "error");
+                return;
+            }
+
+            const origTxt = btn ? btn.textContent : "";
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "กำลังบันทึก...";
+            }
+
+            try {
+                const res = await callBackend("updateConfession", { id, payload });
+                if (!res || res.ok === false) {
+                    throw new Error((res && res.error) ? res.error : "แก้ไขข้อความไม่สำเร็จ");
+                }
+
+                const idx = confessions.findIndex((c) => c.id === id);
+                if (idx !== -1) {
+                    confessions[idx] = { ...confessions[idx], ...payload };
+                }
+                closeModal("editModal");
+                renderMessages();
+                showToast("บันทึกการแก้ไขข้อความเรียบร้อยแล้ว ✓", "success");
+            } catch (err) {
+                showToast(err.message || "เกิดข้อผิดพลาดในการแก้ไข", "error");
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = origTxt;
+                }
+            }
+        }
+
+        function openDeleteConfirm(id) {
+            if (!isAdmin) return;
+            pendingDeleteId = id;
+            openModal("deleteConfirmModal");
+        }
+
+        async function confirmDeleteMessage() {
+            if (!isAdmin || !pendingDeleteId) return;
+            const id = pendingDeleteId;
+            pendingDeleteId = null;
+            closeModal("deleteConfirmModal");
+
+            try {
+                const res = await callBackend("deleteConfession", { id });
+                if (!res || res.ok === false) {
+                    throw new Error((res && res.error) ? res.error : "ลบข้อความไม่สำเร็จ");
+                }
+                confessions = confessions.filter((c) => c.id !== id);
+                renderMessages();
+                showToast("ลบข้อความออกจากระบบเรียบร้อยแล้ว", "success");
+            } catch (err) {
+                showToast(err.message || "เกิดข้อผิดพลาดในการลบข้อความ", "error");
+            }
+        }
+
+        // =========================================================================
+        // 8. ADMIN SETTINGS CENTER (PAGE TEXT, TOPICS, CUTE THEMES, APP ICON)
+        // =========================================================================
+        function openAdminSettingsModal(defaultTab = "pagetext") {
+            if (!isAdmin) {
+                openAdminModal();
+                return;
+            }
+            populatePageTextForm();
+            renderAdminExtraNotesList();
+            renderAdminTopicsList();
+            renderGlobalMoodSelector();
+            renderAdminThemesList();
+            applyAppIcon(customAppIcon);
+            switchAdminTab(defaultTab);
+            openModal("adminSettingsModal");
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = ["pagetext", "topics", "themes", "icon"];
+            tabs.forEach((t) => {
+                const pane = document.getElementById(`adminTab-${t}`);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (pane) pane.classList.toggle("hidden", t !== tabName);
+                if (btn) {
+                    if (t === tabName) {
+                        btn.className = "admin-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap bg-white text-indigo-700 shadow-sm";
+                    } else {
+                        btn.className = "admin-tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900";
+                    }
+                }
+            });
+        }
+
+        // --- TAB 1: PAGE TEXT & EXTRA ANNOUNCEMENTS ---
+        function populatePageTextForm() {
+            document.getElementById("cfgSiteTitle").value = siteText.siteTitle;
+            document.getElementById("cfgSiteSubtitle").value = siteText.siteSubtitle;
+            document.getElementById("cfgHeroBadge").value = siteText.heroBadge;
+            document.getElementById("cfgHeroTitle").value = siteText.heroTitle;
+            document.getElementById("cfgHeroDesc").value = siteText.heroDesc;
+            document.getElementById("cfgFooterText").value = siteText.footerText;
+        }
+
+        async function handleSaveSiteText(event) {
+            event.preventDefault();
+            siteText = {
+                siteTitle: (document.getElementById("cfgSiteTitle").value || "").trim() || DEFAULT_SITE_TEXT.siteTitle,
+                siteSubtitle: (document.getElementById("cfgSiteSubtitle").value || "").trim(),
+                heroBadge: (document.getElementById("cfgHeroBadge").value || "").trim(),
+                heroTitle: (document.getElementById("cfgHeroTitle").value || "").trim() || DEFAULT_SITE_TEXT.heroTitle,
+                heroDesc: (document.getElementById("cfgHeroDesc").value || "").trim(),
+                footerText: (document.getElementById("cfgFooterText").value || "").trim()
+            };
+            applySiteText();
+            await persistConfigToServer({ siteText }, "บันทึกข้อความหน้าเพจเรียบร้อยแล้ว");
+        }
+
+        async function resetSiteText() {
+            siteText = { ...DEFAULT_SITE_TEXT };
+            populatePageTextForm();
+            applySiteText();
+            await persistConfigToServer({ siteText }, "คืนค่าข้อความหน้าเพจเริ่มต้นแล้ว");
+        }
+
+        function renderAdminExtraNotesList() {
+            const list = document.getElementById("adminExtraNotesList");
+            if (!list) return;
+
+            if (!extraPageNotes.length) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic py-2">ยังไม่มีข้อความเพิ่มเติมบนหน้าเพจ</p>`;
+                return;
+            }
+
+            list.innerHTML = extraPageNotes.map((n) => `
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2">
+                    <div class="flex items-start gap-2 min-w-0">
+                        <span class="text-base shrink-0">${escapeHtml(n.icon || "📌")}</span>
+                        <div class="min-w-0">
+                            ${n.title ? `<p class="text-xs font-bold text-slate-800">${escapeHtml(n.title)}</p>` : ""}
+                            <p class="text-xs text-slate-600 whitespace-pre-line">${escapeHtml(n.content)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="startEditExtraNote('${escapeHtml(n.id)}')" class="p-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 text-xs">✏️</button>
+                        <button type="button" onclick="deleteExtraPageNote('${escapeHtml(n.id)}')" class="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs">🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function editExtraPageNoteFromHome(id) {
+            openAdminSettingsModal("pagetext");
+            startEditExtraNote(id);
+        }
+
+        function startEditExtraNote(id) {
+            const note = extraPageNotes.find((n) => n.id === id);
+            if (!note) return;
+
+            document.getElementById("editingExtraNoteId").value = note.id;
+            document.getElementById("extraNoteIcon").value = note.icon || "📌";
+            document.getElementById("extraNoteTitle").value = note.title || "";
+            document.getElementById("extraNoteContent").value = note.content || "";
+            document.getElementById("saveExtraNoteBtn").textContent = "💾 บันทึกการแก้ไขข้อความ";
+            document.getElementById("cancelEditExtraNoteBtn").classList.remove("hidden");
+        }
+
+        function cancelEditExtraNote() {
+            document.getElementById("editingExtraNoteId").value = "";
+            document.getElementById("extraNoteIcon").value = "📌";
+            document.getElementById("extraNoteTitle").value = "";
+            document.getElementById("extraNoteContent").value = "";
+            document.getElementById("saveExtraNoteBtn").textContent = "+ เพิ่มข้อความลงหน้าเพจ";
+            document.getElementById("cancelEditExtraNoteBtn").classList.add("hidden");
+        }
+
+        async function handleAddExtraPageNote(event) {
+            event.preventDefault();
+            const editId = document.getElementById("editingExtraNoteId").value;
+            const icon = (document.getElementById("extraNoteIcon").value || "📌").trim() || "📌";
+            const title = (document.getElementById("extraNoteTitle").value || "").trim();
+            const content = (document.getElementById("extraNoteContent").value || "").trim();
+            if (!content) return;
+
+            if (editId) {
+                const idx = extraPageNotes.findIndex((n) => n.id === editId);
+                if (idx !== -1) {
+                    extraPageNotes[idx] = { id: editId, icon, title, content };
+                }
+            } else {
+                extraPageNotes.push({ id: "note-" + Date.now(), icon, title, content });
+            }
+
+            cancelEditExtraNote();
+            renderExtraPageNotes();
+            renderAdminExtraNotesList();
+            await persistConfigToServer({ extraPageNotes }, editId ? "แก้ไขข้อความหน้าเพจแล้ว" : "เพิ่มข้อความลงหน้าเพจเรียบร้อยแล้ว");
+        }
+
+        async function deleteExtraPageNote(id) {
+            extraPageNotes = extraPageNotes.filter((n) => n.id !== id);
+            renderExtraPageNotes();
+            renderAdminExtraNotesList();
+            await persistConfigToServer({ extraPageNotes }, "ลบข้อความหน้าเพจแล้ว");
+        }
+
+        // --- TAB 2: TOPICS ---
+        function renderAdminTopicsList() {
+            const list = document.getElementById("adminTopicsList");
+            if (!list) return;
+
+            list.innerHTML = topics.map((t, index) => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                    <span class="font-medium text-slate-700 truncate">${escapeHtml(t.icon)} ${escapeHtml(t.label)}</span>
+                    <button type="button" onclick="deleteTopic(${index})" title="ลบหัวข้อนี้"
+                        class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition shrink-0">
+                        🗑️
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        async function handleAddTopic(event) {
+            event.preventDefault();
+            const icon = (document.getElementById("newTopicIcon").value || "💖").trim() || "💖";
+            const label = (document.getElementById("newTopicLabel").value || "").trim();
+            if (!label) return;
+
+            if (topics.some((t) => t.label.toLowerCase() === label.toLowerCase())) {
+                showToast("มีหัวข้อนี้อยู่ในระบบแล้ว", "error");
+                return;
+            }
+
+            topics.push({ label, icon });
+            document.getElementById("newTopicLabel").value = "";
+            renderTopicFilterPills();
+            renderTopicSelects();
+            renderAdminTopicsList();
+            await persistConfigToServer({ topics }, `เพิ่มหัวข้อ "${label}" เรียบร้อยแล้ว`);
+        }
+
+        async function deleteTopic(index) {
+            if (topics.length <= 1) {
+                showToast("ต้องมีหัวข้ออย่างน้อย 1 หัวข้อในระบบ", "error");
+                return;
+            }
+            const removed = topics.splice(index, 1)[0];
+            renderTopicFilterPills();
+            renderTopicSelects();
+            renderAdminTopicsList();
+            await persistConfigToServer({ topics }, `ลบหัวข้อ "${removed.label}" แล้ว`);
+        }
+
+        // --- TAB 3: CUTE THEMES ---
+        function renderGlobalMoodSelector() {
+            const container = document.getElementById("globalMoodSelector");
+            if (!container) return;
+
+            container.innerHTML = GLOBAL_MOODS.map((m) => {
+                const isSelected = m.id === activeGlobalMood;
+                return `
+                    <button type="button" onclick="selectGlobalMood('${m.id}')"
+                        class="p-2.5 rounded-2xl border text-left transition flex items-center gap-2 ${isSelected ? "border-rose-400 bg-white ring-2 ring-rose-200 shadow-sm" : "border-white/80 bg-white/75 hover:bg-white"}">
+                        <span class="w-8 h-8 rounded-xl shrink-0 border border-black/5 flex items-center justify-center text-sm" style="background:${m.preview}">${m.icon}</span>
+                        <span class="text-xs font-semibold text-slate-700 leading-tight">${escapeHtml(m.name)}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        async function selectGlobalMood(moodId) {
+            applyGlobalMood(moodId);
+            renderGlobalMoodSelector();
+            await persistConfigToServer({ globalMood: moodId }, "เปลี่ยนธีมพื้นหลังเว็บเรียบร้อยแล้ว");
+        }
+
+        function setNewThemePreset(hex, name, sticker) {
+            document.getElementById("newThemeColorPicker").value = hex;
+            document.getElementById("newThemeName").value = name;
+            document.getElementById("newThemeSticker").value = sticker;
+        }
+
+        function updateThemePreviewPill() {
+            // ฟังก์ชันรองรับ oninput ของ color picker
+        }
+
+        function renderAdminThemesList() {
+            const list = document.getElementById("adminThemesList");
+            if (!list) return;
+
+            list.innerHTML = cardThemes.map((t) => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs"
+                    style="background-color:${hexToRgba(t.hex, 0.1)}; border-color:${hexToRgba(t.hex, 0.3)};">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style="background-color:${escapeHtml(t.hex)}"></span>
+                        <span>${escapeHtml(t.sticker || "💌")}</span>
+                        <span class="font-medium text-slate-700 truncate">${escapeHtml(t.name)}</span>
+                    </div>
+                    <button type="button" onclick="deleteCuteTheme('${escapeHtml(t.id)}')" title="ลบธีมนี้"
+                        class="p-1 rounded-lg text-rose-500 hover:bg-white/80 transition shrink-0">
+                        🗑️
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        async function handleAddCuteTheme(event) {
+            event.preventDefault();
+            const sticker = (document.getElementById("newThemeSticker").value || "🍓").trim() || "🍓";
+            const name = (document.getElementById("newThemeName").value || "").trim();
+            const hex = document.getElementById("newThemeColorPicker").value || "#FB7185";
+            if (!name) return;
+
+            const newTheme = {
+                id: "theme-" + Date.now(),
+                name,
+                sticker,
+                hex,
+                isDefault: false
+            };
+
+            cardThemes.push(newTheme);
+            document.getElementById("newThemeName").value = "";
+            renderThemeSelectors();
+            renderAdminThemesList();
+            await persistConfigToServer({ cardThemes }, `เพิ่มธีมสี "${name}" เรียบร้อยแล้ว`);
+        }
+
+        async function deleteCuteTheme(themeId) {
+            if (cardThemes.length <= 1) {
+                showToast("ต้องมีธีมสีซองจดหมายอย่างน้อย 1 ธีม", "error");
+                return;
+            }
+            cardThemes = cardThemes.filter((t) => t.id !== themeId);
+            renderThemeSelectors();
+            renderAdminThemesList();
+            renderMessages();
+            await persistConfigToServer({ cardThemes }, "ลบธีมสีเรียบร้อยแล้ว");
+        }
+
+        // --- TAB 4: APP ICON UPLOAD ---
+        function handleIconUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                showToast("กรุณาเลือกไฟล์รูปภาพเท่านั้น", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = async () => {
+                    // ย่อขนาดและครอปเป็นสี่เหลี่ยมจัตุรัส 160x160 เพื่อให้เก็บใน Google Sheets ได้อย่างรวดเร็วและคมชัด
+                    const size = 160;
+                    const canvas = document.createElement("canvas");
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext("2d");
+
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+                    let dataUrl = canvas.toDataURL("image/png");
+                    // หากขนาดไฟล์ PNG เกินลิมิตเซลล์ของ Google Sheets ให้แปลงเป็น JPEG คุณภาพสูงแทน
+                    if (dataUrl.length > 42000) {
+                        dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+                    }
+
+                    customAppIcon = dataUrl;
+                    applyAppIcon(customAppIcon);
+                    await persistConfigToServer({ appIcon: customAppIcon }, "อัปโหลดและตั้งค่าไอคอนแอปเรียบร้อยแล้ว 📱");
+                };
+                img.onerror = () => showToast("ไม่สามารถอ่านไฟล์รูปภาพนี้ได้", "error");
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        async function resetAppIcon() {
+            customAppIcon = "";
+            applyAppIcon("");
+            await persistConfigToServer({ appIcon: "" }, "รีเซ็ตกลับเป็นไอคอนเริ่มต้นแล้ว");
+        }
+
+        // =========================================================================
+        // 9. INITIALIZATION & AUTO-SYNC
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            renderAll();
+            refreshFromBackend(false);
+
+            // กด ESC เพื่อปิดหน้าต่างป๊อปอัปที่เปิดอยู่
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    ["writeModal", "unlockModal", "readerModal", "adminModal", "editModal", "deleteConfirmModal", "adminSettingsModal"]
+                        .forEach(closeModal);
+                }
+            });
+
+            // ซิงค์ข้อมูลอัตโนมัติเมื่อสลับกลับมาที่หน้าเว็บ
+            document.addEventListener("visibilitychange", () => {
+                if (!document.hidden && !isAnyModalOpen()) {
+                    refreshFromBackend(false);
+                }
+            });
+
+            // ซิงค์ข้อมูลอัตโนมัติทุก 30 วินาทีเมื่อไม่ได้เปิดหน้าต่างพิมพ์ข้อความอยู่
+            setInterval(() => {
+                if (!document.hidden && !isAnyModalOpen()) {
+                    refreshFromBackend(false);
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
